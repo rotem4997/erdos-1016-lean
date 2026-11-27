@@ -1,0 +1,10 @@
+name = "erdos_1016_lean"
+defaultTargets = ["Erdos1016Lean"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/rotem4997/formal-conjectures"
+rev = "a044770c254406fc7c901b7e993ea46656f894cd"
+
+[[lean_lib]]
+name = "Erdos1016Lean"
