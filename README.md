@@ -34,8 +34,16 @@ Call the other e − n + 1 edges of the graph *extra*.
 - `Erdos1016.Bondy.lower`: the bound on h(n). It has exactly the type of
   `erdos_1016.variants.lower` in the formal statement of the problem in Google DeepMind's
   [formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
-  ([PR #8422](https://github.com/google-deepmind/formal-conjectures/pull/8422)), which is checked by
-  `example : type_of% @erdos_1016.variants.lower := @lower`.
+  ([PR #8422](https://github.com/google-deepmind/formal-conjectures/pull/8422)).
+
+- `Challenge.lean`: the statement alone, with the definitions copied verbatim from
+  formal-conjectures, so it can be audited without reading the proof. It imports only Mathlib.
+- `Solution.lean`: the same statement, proved by the theorem above.
+- `comparator.json` and `formalization.yaml`: metadata for the
+  [Palomar](https://palomar-registry.org/) registry. `lake comparator` checks that
+  `Solution.lean` proves exactly the statement in `Challenge.lean` using only the standard axioms.
+
+Toolchain: Lean `v4.35.0-rc2` with Mathlib `v4.35.0-rc2`.
 
 ```bash
 lake exe cache get

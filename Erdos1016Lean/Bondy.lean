@@ -2,7 +2,10 @@
 Copyright 2026 Rotem Ashkenazi.
 Licensed under the Apache License, Version 2.0.
 -/
-import FormalConjectures.ErdosProblems.«1016»
+module
+
+public import Erdos1016Lean.Defs
+public import Mathlib
 
 /-!
 # Bondy's lower bound for pancyclic graphs (Erdős Problem 1016)
@@ -35,6 +38,8 @@ $e - n + 1$ edges.
 * J. A. Bondy, *Pancyclic graphs I*, J. Combin. Theory Ser. B 11 (1971), 80–84.
 * S. Griffin, *Minimal pancyclicity*, arXiv:1312.0274 (2013).
 -/
+
+@[expose] public section
 
 namespace Erdos1016.Bondy
 
@@ -247,8 +252,5 @@ theorem lower (n : ℕ) (hn : 3 ≤ n) : Real.logb 2 (n - 1) - 1 ≤ h n := by
   unfold h
   push_cast
   linarith
-
-/-- The statement matches `erdos_1016.variants.lower` in formal-conjectures. -/
-example : type_of% @erdos_1016.variants.lower := @lower
 
 end Erdos1016.Bondy

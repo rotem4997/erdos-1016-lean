@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bondy's lower bound for pancyclic graphs (Erdős Problem 1016)"
+  description: >-
+    A Lean 4 proof that every pancyclic graph on n >= 3 vertices has at least n + log_2(n-1) - 1 edges, i.e. h(n) >= log_2(n-1) - 1, the lower bound stated by Bondy (1971) and proved by Griffin (2013).
+  authors:
+    - "Rotem Ashkenazi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Rotem Ashkenazi"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C35"]
+
+sources:
+  - title: "Minimal pancyclicity"
+    authors:
+      - "Sean Griffin"
+    id: "arXiv:1312.0274"
+    type: "article"
+    location: "https://arxiv.org/abs/1312.0274"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Google DeepMind formal-conjectures: FormalConjectures/ErdosProblems/1016.lean"
+    id: "https://github.com/rotem4997/formal-conjectures/blob/507711b3cd4ce66d5b1d67b45090b6fdaa43a6bc/FormalConjectures/ErdosProblems/1016.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "background"
+    note: "The definitions and theorem statement in Challenge.lean are copied verbatim from this file, so that the formal-conjectures entry can link to this registration."
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Challenge states h(n) >= log_2(n-1) - 1 for every n >= 3, where n + h(n) is the minimum number of edges of a pancyclic graph on n vertices. The stronger Erdős question h(n) >= log_2 n + log_* n - O(1) and Bondy's upper bound are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: "AI agent wrote and repaired the Lean proof under human direction, checking every step with lake build; the human chose the problem, reviewed the statement and published the result."
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: "The proof was produced with an AI agent and checked by Lean, Comparator and independent kernels. The human submitter selected the result, audited the Challenge statement against the published theorem and the formal-conjectures statement, and is responsible for the submission."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "The submitter compared the Challenge statement with the cited source and with the formal-conjectures statement. No independent human expert has reviewed the formalization."
+
+alignment:
+  namespace: "Erdos1016"
+  statements:
+    - source: "Bondy (1971) / Griffin (2013): h(n) >= log_2(n-1) - 1"
+      lean: "Erdos1016.erdos_1016.variants.lower"
+      module: "Challenge"
+      status: "proved"
+      note: "Same name and statement as the formal-conjectures declaration; proved in Solution.lean."
+
+acknowledgements: "Mathlib; Google DeepMind formal-conjectures for the statement and definitions; Palomar template."
